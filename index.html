@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Pink lembut */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Mencegah scrollbar muncul saat tombol kabur */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-yes {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            background-color: #f50057;
+        }
+
+        .btn-no {
+            background-color: #e0e0e0;
+            color: #333;
+            position: relative; /* Penting untuk animasi kabur */
+        }
+
+        /* Pesan rahasia yang muncul setelah klik Iya */
+        .hidden-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hidden-message img {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Animasi Hati */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            animation: float 4s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsif untuk HP */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .btn-group { flex-direction: column; }
+            .btn-no { position: relative; } /* Reset posisi di HP */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <!-- Gambar Lucu (Bisa diganti link gambarnya) -->
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6eW55eW55eW55eW55eW55eW55eW55eW55eW55eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear" id="cuteImage">
+        
+        <h1 id="question">Mau gak jadi pacar aku? 🥺</h1>
+        <p>Janji deh aku bakal baik banget sama kamu!</p>
+        
+        <div class="btn-group">
+            <button class="btn-yes" onclick="terimaCinta()">Iya dong! ❤️</button>
+            <button class="btn-no" id="btnNo" onmouseover="kabur()">Enggak deh</button>
+        </div>
+    </div>
+
+    <!-- Pesan Sukses (Awalnya disembunyikan) -->
+    <div class="container hidden-message" id="successCard">
+        <img src="https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Happy Bear">
+        <h1>Yeay! Makasih ya! 🥰</h1>
+        <p>Aku janji bakal bikin kamu senyum setiap hari.</p>
+        <p><strong>I Love You!</strong></p>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const mainCard = document.getElementById('mainCard');
+        const successCard = document.getElementById('successCard');
+        const question = document.getElementById('question');
+        const image = document.getElementById('cuteImage');
+
+        // Fungsi Tombol "Tidak" Kabur
+        function kabur() {
+            // Cek apakah di HP (layar kecil) atau Laptop
+            if (window.innerWidth > 600) {
+                const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+                
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = `${x}px`;
+                btnNo.style.top = `${y}px`;
+            }
+        }
+
+        // Fungsi Tombol "Iya"
+        function terimaCinta() {
+            // Ubah konten
+            question.innerText = "Yeay! Makasih ya! 🥰";
+            image.src = "https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif"; // Ganti gambar jadi happy
+            
+            // Sembunyikan tombol
+            document.querySelector('.btn-group').style.display = 'none';
+            
+            // Efek confetti sederhana (opsional, pakai CSS animation saja sudah cukup)
+            createHearts();
+        }
+
+        // Fungsi Membuat Animasi Hati
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                
+                document.body.appendChild(heart);
+
+                // Hapus elemen hati setelah animasi selesai agar tidak memberatkan browser
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+
+        // Jalankan animasi hati saat website dibuka
+        createHearts();
+    </script>
+</body>
+</html>
